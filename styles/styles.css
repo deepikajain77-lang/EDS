@@ -324,3 +324,41 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+/* Corporate intro section styling */
+main .section > div:has(h2):not([class*="-wrapper"]) {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  box-sizing: border-box;
+}
+
+main .section h2 {
+  max-width: 48rem;
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #06182c;
+}
+
+main .section p {
+  max-width: 52rem;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+/* Clear focus indicator for any links inside sections */
+main .section a:focus-visible {
+  outline: 3px solid #06182c;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (width <= 768px) {
+  main .section > div:has(h2):not([class*="-wrapper"]),
+  main .section-wrapper {
+    padding-inline: 1.25rem;
+  }
+}

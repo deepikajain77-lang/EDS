@@ -1,27 +1,246 @@
+.section.cards-container {
+  position: relative;
+  z-index: 5;
+  background: transparent;
+  padding-top: 0;
+}
+
+/* Keep negative overlap ONLY on the hero cards block */
+.cards-wrapper:not(:has(.four-col)) {
+  max-width: 1280px;
+  margin: -3.5rem auto 0;
+  padding: 0 2rem 2.5rem;
+  box-sizing: border-box;
+}
+
+/* Normal spacing for the 4-column feature strip */
+.cards-wrapper:has(.four-col) {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 3rem;
+  box-sizing: border-box;
+}
+
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
-}
-
-.cards .cards-card-body {
-  margin: 16px;
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 2px;
+  box-shadow: 0 6px 18px rgb(6 24 44 / 12%);
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .cards .cards-card-image {
-  line-height: 0;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #e6eef7;
 }
 
-.cards > ul > li img {
+.cards .cards-card-image picture,
+.cards .cards-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  max-width: 100%;
   object-fit: cover;
+}
+
+.cards .cards-card-body {
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.cards .cards-card-body p {
+  margin: 0 0 0.5rem;
+  line-height: 1.45;
+}
+
+.cards .cards-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width <= 900px) {
+  .cards-wrapper:not(:has(.four-col)) {
+    margin-top: -2rem;
+  }
+
+  .cards > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 600px) {
+  .cards-wrapper:not(:has(.four-col)) {
+    margin-top: 1rem;
+    padding: 0 1.25rem 2rem;
+  }
+
+  .cards-wrapper:has(.four-col) {
+    padding: 1.25rem 1.25rem 2.5rem;
+  }
+
+  .cards > ul {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* 4-column variant for feature / highlight strips */
+.cards.four-col > ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cards.four-col .cards-card {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.cards.four-col .cards-card-image {
+  aspect-ratio: 4 / 3;
+}
+
+.cards.four-col .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 0 0;
+}
+
+.cards.four-col .cards-card-body p,
+.cards.four-col .cards-card-body h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: #374151;
+}
+
+.cards.four-col .cards-card-link {
+  display: inline-block;
+  width: fit-content;
+  min-height: 44px;
+  padding-top: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #0066a4;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.cards.four-col .cards-card-link:hover {
+  text-decoration: underline;
+  color: #004773;
+}
+
+.cards.four-col .cards-card-link:focus-visible {
+  outline: 3px solid #06182c;
+  outline-offset: 2px;
+  border-radius: 2px;
+  color: #004773;
+}
+
+@media (width <= 1024px) {
+  .cards.four-col > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 600px) {
+  .cards.four-col > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hidden cards on inactive pagination pages */
+.cards.four-col .cards-card.is-hidden {
+  display: none;
+}
+
+/* Pagination controls */
+.cards-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.cards-pagination-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cards-pagination-dot::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cards-pagination-dot:hover::before {
+  background-color: #64748b;
+}
+
+.cards-pagination-dot.is-active::before {
+  background-color: #0066a4;
+  transform: scale(1.1);
+}
+
+.cards-pagination-dot:focus-visible {
+  outline: 3px solid #06182c;
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
+/* Screen-reader only status text */
+.cards .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-pagination-dot::before {
+    transition: none;
+  }
 }
